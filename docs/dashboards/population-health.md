@@ -38,7 +38,7 @@ Every row is one patient, one measure, one year, for patients in that measure's 
 
 ## How the numbers were checked
 
-Recomputed in SQL from the reporting views: rates by measure and year; blood-pressure control by payer, age band and provider for 2025. All match the values above. Note: Medicaid is 53.4%, not the 53.5% an earlier step card said.
+Recomputed in SQL from the reporting views: rates by measure and year; blood-pressure control by payer, age band and provider for 2025. All match the values above.
 
 ## Limits
 

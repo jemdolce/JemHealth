@@ -50,7 +50,6 @@ All figures are from the dashboards, checked against SQL. "Built in" means the g
 | A no-show check averaged over all appointments and gave 13.3% instead of 14.8% (cancellations were in the denominator) | A rate is its written numerator and denominator. A query that runs can still answer the wrong question |
 | The same SQL error (Msg 130, an aggregate over a subquery) happened twice: in the first reconciliation query, and again in the `qa_summary` view | Test the exact code you ship, not a different form of the same query |
 | Test results accumulate (22 rows per run), so counting all rows gave 44 | Count the newest run only |
-| An instruction to switch off "grand total" on the Population health matrix was wrong for this Power BI version; the control is Row and Column subtotals | Check the real screen before giving click-by-click steps |
 | The first load showed 177 clinic visits on 1 Jan 2026 (a public holiday, outside the activity period) | The generator has no holiday calendar; sanity-check against the calendar, not only tests |
 | The first rebuild script for the Data quality views stopped at the fourth view | No data was affected, because each view is its own batch. The script is safe to rerun |
 | Two generated patients shared the same medical record number | Random identifiers can collide; the generator redraws on a clash, and a test checks that no two patients share one |

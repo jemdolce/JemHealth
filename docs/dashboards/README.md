@@ -10,6 +10,6 @@ Five report pages answer the questions a hospital operations or quality team act
 | [Population health](population-health.md) | Is chronic disease well managed against targets? | ![Population health](../screenshots/dashboards/population-health.png) |
 | [Data quality](data-quality.md) | Can we trust the numbers? | ![Data quality](../screenshots/dashboards/data-quality.png) |
 
-The **Checks page** is not a sixth clinical dashboard. It recomputes every DAX measure against SQL and sits beside the report so a wrong number can be traced to the stage where it first went wrong.
+The **Checks page** is not a sixth clinical dashboard. It recomputes the 27 core measures against SQL and sits beside the report so a wrong number can be traced to the stage where it first went wrong.
 
 The measures are defined in [../metric-definitions.md](../metric-definitions.md), the visual choices and colour reasoning in [../design-decisions.md](../design-decisions.md), and the numbers behind each page in [../results-and-limits.md](../results-and-limits.md).

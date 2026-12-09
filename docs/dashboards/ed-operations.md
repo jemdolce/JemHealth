@@ -46,7 +46,7 @@ The page reads `fact_ed_visit`, one row per ED visit, with times in minutes and 
 
 ## How the numbers were checked
 
-Every figure was recomputed in SQL before the page was built. With Year = 2025 the page should show ED visits 8,913; median wait 23; wait vs last year -9 min; left without being seen 1.4%, -1.4 pts; median stay discharged 152, admitted 394; admission rate 17.8%. With 2024 selected: 9,373, 32, 2.8%, and the "vs last year" tiles blank (no 2023 data).
+Every figure was recomputed in SQL before the page was built. With Year = 2025 the page shows ED visits 8,913; median wait 23; wait vs last year -9 min; left without being seen 1.4%, -1.4 pts; median stay discharged 152, admitted 394; admission rate 17.8%. With 2024 selected: 9,373, 32, 2.8%, and the "vs last year" tiles blank (no 2023 data).
 
 | Acuity (2025) | Visits | Median wait | Left w/o seen | Admitted |
 |---|---|---|---|---|

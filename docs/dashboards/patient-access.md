@@ -19,17 +19,17 @@
 
 ## Visual by visual
 
-| Visual | Why this form | What to notice |
+| Visual | Why this form | What to notice (2025) |
 |---|---|---|
-| **KPI row** | One headline number each, read first | 12.5% no-show, 23.1 days for a new patient, 5.3% same-day |
+| **KPI row** | One headline number each, read first | 10.3% no-show, 22.9 days for a new patient, 5.3% same-day |
 | **Insight banner** | Tells the viewer the conclusion so they do not have to infer it | The step-down after reminders; who misses most |
 | **Line chart: no-show rate by month** | Change over time is a line's job; monthly gives 24 points, enough to see a step without noise. The axis starts at zero | About 15% through 2024, about 10% from January 2025 |
-| **Column chart: no-show by booking lead time** | The bands are ordered, so columns show a staircase | 7.8% same day up to 19.2% at 31+ days |
-| **Bar chart: no-show by payer** | Four named categories read best as sorted horizontal bars | Medicaid 16.9% and Self-Pay 15.8% vs Commercial 11.6% and Medicare 10.8% |
-| **Clinic table** | Managers need exact figures for several measures at once | A narrow range (11.6% to 13.2%): the clinics are broadly similar |
+| **Column chart: no-show by booking lead time** | The bands are ordered, so columns show a staircase | 6.2% same day up to 16.3% at 31+ days |
+| **Bar chart: no-show by payer** | Four named categories read best as sorted horizontal bars | Medicaid 14.0% and Self-Pay 12.7% vs Commercial 9.4% and Medicare 9.0% |
+| **Clinic table** | Managers need exact figures for several measures at once | A narrow range (8.9% to 11.0%): the clinics are broadly similar |
 | **Slicers (Clinic, Visit type)** | Every manager asks "what about my clinic?" | Pick a clinic and everything changes |
 
-**Deliberately left out:** pie charts (hard to compare), a map (no geography), dual axes (misleading), and red or amber (reserved for live alerts).
+**Deliberately left out:** pie charts (hard to compare), a map (no geography) and dual axes (misleading).
 
 ## Year-over-year, added after review
 
@@ -40,9 +40,9 @@
 
 ## What the page says
 
-1. About one in eight scheduled visits is missed (12.5%).
+1. Across 2024 and 2025, about one in eight scheduled visits is missed (12.5%).
 2. Missed visits fell from 14.8% in 2024 to 10.3% in 2025, and the drop starts in January 2025, when text reminders began.
-3. Misses rise with the wait (7.8% same day to 19.2% at 31+ days) and are higher for Medicaid and Self-Pay patients.
+3. In 2025, misses rise with the wait (6.2% same day to 16.3% at 31+ days) and are higher for Medicaid and Self-Pay patients.
 4. New patients wait about 23 days, and only about 5% of visits are same-day.
 5. The clinics look similar, so the levers are system-wide rather than one clinic's problem.
 
@@ -52,7 +52,7 @@ The page reads `fact_appointment`, one row per appointment, with status flags ca
 
 ## Design reasoning
 
-The reading order is top-left to bottom-right: *what* (KPIs) then *when* (trend) then *why* (lead time, payer) then *where* (clinics). A manager can stop after any row and still have the answer for that question. Colour is a soft blush page with white cards, navy text, navy-blue as the main data colour and rose as the accent; blue and rose stay distinguishable for colour-blind readers, and red and amber are not used because they are reserved for live alerts. The full design story is in [../design-decisions.md](../design-decisions.md).
+The reading order is top-left to bottom-right: *what* (KPIs) then *when* (trend) then *why* (lead time, payer) then *where* (clinics). A manager can stop after any row and still have the answer for that question. Colour is a soft blush page with white cards, navy text, navy-blue as the main data colour and rose as the accent; blue and rose stay distinguishable for colour-blind readers. The full design story is in [../design-decisions.md](../design-decisions.md).
 
 ## How the numbers were checked
 

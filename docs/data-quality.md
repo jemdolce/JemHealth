@@ -54,7 +54,7 @@ Four columns, 56 rows: `table_name`, `record_key`, `defect_type`, `expected_acti
 | vitals | `IMPLAUSIBLE_BP` | 4 | Systolic pressure set to 0, 0, 400 and 410 | REJECT |
 | **Total** | | **56** | | |
 
-There are **13 table-specific types** above. `DUPLICATE_ROW` appears twice because the rule catalogue is per table (patient and appointment duplicates are separate rules), which is why some material says "12 types" and this document says 13: 12 unique type names, 13 table-specific rule pairs.
+There are **13 table-specific types** above. `DUPLICATE_ROW` appears twice because the rule catalogue is per table (patient and appointment duplicates are separate rules): 12 unique type names, 13 table-specific rule pairs.
 
 By table: patients 13, encounters 7, appointments 27, lab results 5, vitals 4. By action: REJECT 18, CLEANSE 28, DEDUPE 5, EXCLUDE 5.
 
@@ -111,8 +111,6 @@ The original value and unit are kept in `source_value` and `source_unit`, with `
 - That the data has no other problems. Only the 13 types that were thought of were planted; unknown kinds of error are, by definition, untested.
 - That the rules would behave the same on real data, whose errors are messier and more varied.
 - That the 9 protective rules work, since nothing triggered them.
-
-The honest wording is: **"I planted 56 known defects across 13 types to validate that the rules catch what they were designed for, and they did. It does not prove the data is perfect."**
 
 ## Where the technique comes from
 

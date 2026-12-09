@@ -15,7 +15,7 @@ How JemHealth changed as it was built, what was tried and rejected, and why. Pub
 
 | Version | What it was | What triggered the change | Why it changed |
 |---|---|---|---|
-| **Checks page** | Plain tables comparing every DAX measure with SQL | Numbers must be proven before any design | Validate first, then design |
+| **Checks page** | Plain tables comparing the core DAX measures with SQL | Numbers must be proven before any design | Validate first, then design |
 | **First build** | Cream theme, six KPI tiles, monthly trend, lead-time and payer charts, clinic table | First draft | Established the story: no-shows fall after reminders, rise with the wait |
 | **Layout fix** | The page ran out of room: the KPI row and trend chart were too tall | The bottom row did not fit | A layout grid on a 1920 × 1080 canvas, reused on every page |
 | **Dark "tech" theme** | Midnight-navy page and panels | Inspiration from dark dashboards | **Rejected: far too dark.** The mood did not match the goal of a soft, professional look |
@@ -30,10 +30,9 @@ Pink is my favorite color. I wanted a softer, more feminine visual identity that
 
 ## Design principles that emerged
 
-1. **Three kinds of colour, never mixed.**
+1. **Two kinds of colour, never mixed.**
    - *Brand* colours decorate (navy, burgundy, dusty rose, forest green, sage, pale blush).
    - *Data* colours encode categories and were checked for colour-blind separation. The first idea, using the brand palette as chart colours, failed that check, so charts use a validated set and the brand palette is used for surfaces and accents only.
-   - *Status* colours (critical, high, warning, ok) are reserved for live alerts, so severity always means severity.
 2. **Honest charts:** axes start at zero for bar lengths, categories are ordered or sorted, labels appear only where there are few marks. Line charts use an appropriate, clearly labelled scale.
 3. **One reading order:** what (KPIs), when (trend), why (breakdowns), where (clinics).
 4. **One template:** every page reuses the same grid, fonts and spacing, so the report reads as one product.

@@ -44,7 +44,7 @@ The page filters by discharge date, 2024 to 2025. A stay belongs to the period i
 
 Every value was recomputed with a read-only SQL query, filtered the same way as the page.
 
-| Value | Page should show | SQL |
+| Value | Page shows | SQL |
 |---|---|---|
 | Discharges | 4,270 | 4,270 |
 | Average stay | 3.62 | 3.62 |
@@ -53,8 +53,6 @@ Every value was recomputed with a read-only SQL query, filtered the same way as 
 | Discharged before noon | 20.9% | 20.9% |
 | Quarterly rates 2025 | 9.7, 10.7, 6.1, 6.0 | 9.7, 10.7, 6.105, 6.047 |
 | Age band: 18-64, 65-74, 75+ | 7.6, 5.7, 13.5 | 7.601, 5.650, 13.529 |
-
-The step card originally said Q4 2025 would be 6.1%; SQL gives 6.047%, which rounds to 6.0%, so the card was corrected.
 
 ## Limits
 
