@@ -1,0 +1,226 @@
+table fact_ed_visit
+	lineageTag: a04804c7-ca76-45d7-9d97-321e01345e5b
+
+	column encounter_id
+		dataType: string
+		lineageTag: f8edfd03-ff44-4eb6-9f13-7736bb9cd92e
+		summarizeBy: none
+		sourceColumn: encounter_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6083ff00-d6fd-4ce4-ad15-079fd9ac3066
+		summarizeBy: none
+		sourceColumn: patient_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column provider_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c52b59af-3a21-46bc-a38c-8e111229bfeb
+		summarizeBy: none
+		sourceColumn: provider_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec86f50-a629-4a4e-83fa-f81525ca5a54
+		summarizeBy: none
+		sourceColumn: arrival_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_dttm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 399a2911-b015-423a-a093-067afc717557
+		summarizeBy: none
+		sourceColumn: arrival_dttm
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_dttm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b588da9-69cf-4c65-a4c1-c86b0b370621
+		summarizeBy: none
+		sourceColumn: departure_dttm
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 697635bd-9305-479e-a04f-6ac843b4175d
+		summarizeBy: none
+		sourceColumn: arrival_hour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column acuity_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 33af831f-0a9c-4e9f-9fd7-8710720bcfc3
+		summarizeBy: none
+		sourceColumn: acuity_level
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column acuity_label
+		dataType: string
+		lineageTag: 76b8b6bd-d92f-4a90-b4bb-af39134c4823
+		summarizeBy: none
+		sourceColumn: acuity_label
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_mode
+		dataType: string
+		lineageTag: 62ade810-1306-4320-ae4a-8dff44c8bc0d
+		summarizeBy: none
+		sourceColumn: arrival_mode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition
+		dataType: string
+		lineageTag: 822120ab-ab99-4d4c-84e5-100e8407786f
+		summarizeBy: none
+		sourceColumn: disposition
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_diagnosis_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b9d8381-bffa-49a3-9746-f592717fd3ad
+		summarizeBy: none
+		sourceColumn: primary_diagnosis_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_class
+		dataType: string
+		lineageTag: b5d617bd-b723-4674-aa0f-73dff4e084a8
+		summarizeBy: none
+		sourceColumn: payer_class
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column door_to_provider_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab0e197-9046-4850-8dd4-a86a79af20bc
+		summarizeBy: sum
+		sourceColumn: door_to_provider_min
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ed_los_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a1d85a6-8102-49b4-90f5-48e25acaa6c2
+		summarizeBy: sum
+		sourceColumn: ed_los_min
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_lwbs
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 43ecefab-488f-41a9-8746-a0621022ea29
+		summarizeBy: none
+		sourceColumn: is_lwbs
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_admitted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ed333dd-7f88-48ed-b03b-7504b6e1b9cb
+		summarizeBy: none
+		sourceColumn: is_admitted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_return_72h
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ec8d10b3-46fc-43cc-a890-5e3ce5e8052f
+		summarizeBy: none
+		sourceColumn: is_return_72h
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_discharged
+		dataType: int64
+		formatString: 0
+		lineageTag: 64de49da-9025-4094-9d4d-5d3197710c2f
+		summarizeBy: sum
+		sourceColumn: is_discharged
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ed_visit = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "fact_ed_visit"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

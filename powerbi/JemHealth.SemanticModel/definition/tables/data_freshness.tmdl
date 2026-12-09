@@ -1,0 +1,52 @@
+table data_freshness
+	lineageTag: b315f65e-b5ef-4640-a55c-0cf09848eff0
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a8aba9f-ea85-4dd7-b23b-7068ca585e5f
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column extract_dttm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93a7fbd5-a1cb-4477-8eb0-be07d3acc1d1
+		summarizeBy: none
+		sourceColumn: extract_dttm
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3e39bdec-4821-4bc3-9c14-102c751f6a61
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column seed
+		dataType: int64
+		formatString: 0
+		lineageTag: 496dc249-f3da-4e04-a764-2b4131e86c70
+		summarizeBy: none
+		sourceColumn: seed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_freshness = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "data_freshness"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

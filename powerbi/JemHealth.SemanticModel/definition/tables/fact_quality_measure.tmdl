@@ -1,0 +1,111 @@
+table fact_quality_measure
+	lineageTag: 2a92ab6e-ecaf-45dd-99fb-9ffc70f74530
+
+	column patient_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c204be9-9581-40ee-b6f4-502b210fada8
+		summarizeBy: none
+		sourceColumn: patient_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column measure_code
+		dataType: string
+		lineageTag: 84e3b98d-7c9f-487f-8cff-07aa429fac27
+		summarizeBy: none
+		sourceColumn: measure_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column measurement_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a76d01-d7fb-4d9e-aea1-c1209678f380
+		summarizeBy: none
+		sourceColumn: measurement_year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column pcp_provider_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63fb8b5e-2293-4526-a503-f628d9ec97bc
+		summarizeBy: none
+		sourceColumn: pcp_provider_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_numerator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9aec9486-4f4f-4512-9bca-e0d94e48bdb1
+		summarizeBy: none
+		sourceColumn: in_numerator
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_value
+		dataType: double
+		lineageTag: 198cabc5-c982-4965-906c-39cac61c1892
+		summarizeBy: sum
+		sourceColumn: latest_value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latest_value_2
+		dataType: double
+		lineageTag: a97c7c39-a7b3-40f5-8f52-751d9b5789ec
+		summarizeBy: sum
+		sourceColumn: latest_value_2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column latest_value_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a13b3db-49cb-4bc5-8412-949b03fdab1d
+		summarizeBy: none
+		sourceColumn: latest_value_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_quality_measure = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "fact_quality_measure"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

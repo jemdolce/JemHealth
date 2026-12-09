@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fdcee9ddcf329250a594",
+  "position": {
+    "x": 40,
+    "y": 480,
+    "z": 3000,
+    "width": 1840,
+    "height": 150,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discharges"
+                }
+              },
+              "queryRef": "_Measures.Discharges",
+              "nativeQueryRef": "Discharges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Length of Stay (days)"
+                }
+              },
+              "queryRef": "_Measures.Avg Length of Stay (days)",
+              "nativeQueryRef": "Avg Length of Stay (days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Index Stays"
+                }
+              },
+              "queryRef": "_Measures.Index Stays",
+              "nativeQueryRef": "Index Stays"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "30-Day Readmissions"
+                }
+              },
+              "queryRef": "_Measures.30-Day Readmissions",
+              "nativeQueryRef": "30-Day Readmissions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "30-Day Readmission Rate"
+                }
+              },
+              "queryRef": "_Measures.30-Day Readmission Rate",
+              "nativeQueryRef": "30-Day Readmission Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Inpatient Mortality Rate"
+                }
+              },
+              "queryRef": "_Measures.Inpatient Mortality Rate",
+              "nativeQueryRef": "Inpatient Mortality Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discharge Before Noon %"
+                }
+              },
+              "queryRef": "_Measures.Discharge Before Noon %",
+              "nativeQueryRef": "Discharge Before Noon %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'4 · Inpatient checks  (expect 4,290 · 3.63 · 2,674 · 259 · 9.69% · 2.17% · 20.8%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

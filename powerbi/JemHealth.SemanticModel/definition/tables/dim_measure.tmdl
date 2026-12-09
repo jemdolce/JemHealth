@@ -1,0 +1,59 @@
+table dim_measure
+	lineageTag: 5c559ddd-4a59-40e2-bcae-358fea5d08a5
+
+	column measure_code
+		dataType: string
+		lineageTag: 9db4cae5-8ea5-483b-be2f-e3fe273abb67
+		summarizeBy: none
+		sourceColumn: measure_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column measure_name
+		dataType: string
+		lineageTag: 74381df5-159d-4f36-af03-d543e047202b
+		summarizeBy: none
+		sourceColumn: measure_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 48895dd1-79b2-45f5-8072-fef2623f2c70
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column higher_is_better
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d22b0d6-e119-4f62-bfe1-6f78f1c9d237
+		summarizeBy: none
+		sourceColumn: higher_is_better
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_rate
+		dataType: double
+		lineageTag: 4c6c2df0-4db1-4723-a319-5c3e9e466c5c
+		summarizeBy: none
+		sourceColumn: target_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_measure = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "dim_measure"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

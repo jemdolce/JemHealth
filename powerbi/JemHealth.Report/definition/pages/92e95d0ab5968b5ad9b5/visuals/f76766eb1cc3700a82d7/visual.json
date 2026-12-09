@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f76766eb1cc3700a82d7",
+  "position": {
+    "x": 560,
+    "y": 990,
+    "z": 10000,
+    "height": 36,
+    "width": 1336,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sorted by number of patients. The spread among the larger panels is about 6 points, and three providers have 2 or fewer patients (ignore their rates). This synthetic data was not designed with provider differences, so do not over-read it.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

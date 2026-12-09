@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "JemHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "179026b4-252c-4f48-8f44-75504fc8c383"
+  }
+}

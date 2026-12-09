@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "JemHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e75484c-a5a9-4561-8d29-fe307ae3aa1a"
+  }
+}

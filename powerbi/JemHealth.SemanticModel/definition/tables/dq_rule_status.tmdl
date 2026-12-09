@@ -1,0 +1,63 @@
+table dq_rule_status
+	lineageTag: 3157fbac-fe08-44c0-8713-05bface7e84c
+
+	column table_name
+		dataType: string
+		lineageTag: 487b795d-f7ae-42a8-9208-7efd22c58392
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_code
+		dataType: string
+		lineageTag: fc99a10d-1b2e-4268-8d19-6031b9b64f8b
+		summarizeBy: none
+		sourceColumn: rule_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: cbe166c1-4b4d-44d8-8615-84c4f618259d
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: e6978a40-f2e8-4233-ba4e-d70f8bd89688
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b5921e9-74e7-4618-af1e-dedd94120310
+		summarizeBy: sum
+		sourceColumn: issue_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fired
+		dataType: string
+		lineageTag: 74c9f491-2004-4435-a83e-4f49eff274e8
+		summarizeBy: none
+		sourceColumn: fired
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_rule_status = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "dq_rule_status"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

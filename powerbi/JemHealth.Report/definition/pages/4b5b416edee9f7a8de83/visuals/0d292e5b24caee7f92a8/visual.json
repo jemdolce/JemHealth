@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "0d292e5b24caee7f92a8",
+  "position": {
+    "x": 23.940886699507388,
+    "y": 222.11822660098522,
+    "z": 4000,
+    "height": 90,
+    "width": 1872,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Appointments (display)"
+                }
+              },
+              "queryRef": "_Measures.Appointments (display)",
+              "nativeQueryRef": "Appointments",
+              "displayName": "Appointments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed Visits (display)"
+                }
+              },
+              "queryRef": "_Measures.Completed Visits (display)",
+              "nativeQueryRef": "Completed Visits",
+              "displayName": "Completed Visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "No-Show Rate"
+                }
+              },
+              "queryRef": "_Measures.No-Show Rate",
+              "nativeQueryRef": "No-Show Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Late Cancellation Rate"
+                }
+              },
+              "queryRef": "_Measures.Late Cancellation Rate",
+              "nativeQueryRef": "Late Cancellation Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg New-Patient Lead Time (days)"
+                }
+              },
+              "queryRef": "_Measures.Avg New-Patient Lead Time (days)",
+              "nativeQueryRef": "New-patient wait (days)",
+              "displayName": "New-patient wait (days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Same-Day Access %"
+                }
+              },
+              "queryRef": "_Measures.Same-Day Access %",
+              "nativeQueryRef": "Same-day access",
+              "displayName": "Same-day access"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "No-Show vs PY (pts)"
+                }
+              },
+              "queryRef": "_Measures.No-Show vs PY (pts)",
+              "nativeQueryRef": "No-show vs last year (pts)",
+              "displayName": "No-show vs last year (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lead Time vs PY (days)"
+                }
+              },
+              "queryRef": "_Measures.Lead Time vs PY (days)",
+              "nativeQueryRef": "Wait vs last year (days)",
+              "displayName": "Wait vs last year (days)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Appointments"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

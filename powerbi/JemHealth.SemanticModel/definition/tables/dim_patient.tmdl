@@ -1,0 +1,126 @@
+table dim_patient
+	lineageTag: af3dce27-d3a7-4350-b1a3-da4fe742c67d
+
+	column patient_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d8ba8b3e-6aa0-488c-a20b-12039164adf2
+		summarizeBy: none
+		sourceColumn: patient_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: cded0afb-2b73-4814-8ef0-2d79e25b489f
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 97149ec7-0eac-4af2-a23f-b9166f21d95d
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column race
+		dataType: string
+		lineageTag: 98396900-12bd-45dc-8ae2-ccf6364ecdf2
+		summarizeBy: none
+		sourceColumn: race
+
+		annotation SummarizationSetBy = Automatic
+
+	column ethnicity
+		dataType: string
+		lineageTag: 548979c4-ecb5-453a-8086-7f46769698b2
+		summarizeBy: none
+		sourceColumn: ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_class
+		dataType: string
+		lineageTag: b0603cd4-1e2d-4145-b588-a19bf4ccb0a7
+		summarizeBy: none
+		sourceColumn: payer_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: c15551ca-206d-4a8d-94c7-465a2cd2f7e8
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column pcp_name
+		dataType: string
+		lineageTag: d447b470-93db-4ad1-8c54-036056c8a2dc
+		summarizeBy: none
+		sourceColumn: pcp_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deceased
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7f0acb3a-f400-4aaa-946d-a783046e75df
+		summarizeBy: none
+		sourceColumn: is_deceased
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_diabetes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 274030e9-94a1-49c5-beae-ecedab874e72
+		summarizeBy: none
+		sourceColumn: has_diabetes
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_hypertension
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 107fe0fb-3dde-4975-901f-c2be204c25a2
+		summarizeBy: none
+		sourceColumn: has_hypertension
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_heart_failure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d41ed882-9dc5-4810-aa8c-b920c754acc0
+		summarizeBy: none
+		sourceColumn: has_heart_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_copd
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 93416264-f208-40a0-be4e-0f9eb981942d
+		summarizeBy: none
+		sourceColumn: has_copd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_patient = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "dim_patient"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "66d17f9337fec03d1ddd",
+  "position": {
+    "x": 960,
+    "y": 300,
+    "z": 2000,
+    "width": 920,
+    "height": 150,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ED Visits"
+                }
+              },
+              "queryRef": "_Measures.ED Visits",
+              "nativeQueryRef": "ED Visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Door-to-Provider (min)"
+                }
+              },
+              "queryRef": "_Measures.Median Door-to-Provider (min)",
+              "nativeQueryRef": "Median Door-to-Provider (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median ED LOS Discharged (min)"
+                }
+              },
+              "queryRef": "_Measures.Median ED LOS Discharged (min)",
+              "nativeQueryRef": "Median ED LOS Discharged (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median ED LOS Admitted (min)"
+                }
+              },
+              "queryRef": "_Measures.Median ED LOS Admitted (min)",
+              "nativeQueryRef": "Median ED LOS Admitted (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "LWBS Rate"
+                }
+              },
+              "queryRef": "_Measures.LWBS Rate",
+              "nativeQueryRef": "LWBS Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ED Admission Rate"
+                }
+              },
+              "queryRef": "_Measures.ED Admission Rate",
+              "nativeQueryRef": "ED Admission Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "72h Return Rate"
+                }
+              },
+              "queryRef": "_Measures.72h Return Rate",
+              "nativeQueryRef": "72h Return Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3 · ED checks  (expect 18,286 · 27 · 157 · 401 · 2.2% · 18.0% · 0.30%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

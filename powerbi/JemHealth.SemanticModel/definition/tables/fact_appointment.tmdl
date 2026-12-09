@@ -1,0 +1,235 @@
+table fact_appointment
+	lineageTag: 071325c7-ff65-438c-bc66-e563f769bbf0
+
+	column appointment_id
+		dataType: string
+		lineageTag: 95935472-fa6f-42fc-80d3-c198ef4e33a7
+		summarizeBy: none
+		sourceColumn: appointment_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8781ae5-a1cf-489e-82f2-e1e7095cfcc3
+		summarizeBy: none
+		sourceColumn: patient_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column provider_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b869584-32b8-4dac-8c21-78def28bf17f
+		summarizeBy: none
+		sourceColumn: provider_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa61f711-079f-4fd4-8425-306721123aa2
+		summarizeBy: none
+		sourceColumn: department_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30462cae-0147-4d89-a657-e4604d98f0d5
+		summarizeBy: none
+		sourceColumn: appt_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column made_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 538a8bc3-1c0d-4f22-8150-1d3da141bd6b
+		summarizeBy: none
+		sourceColumn: made_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 00412de0-605d-47e5-a851-ce5485753484
+		summarizeBy: none
+		sourceColumn: appt_hour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column visit_type
+		dataType: string
+		lineageTag: cb1c2c05-d628-4d35-b6bc-5d2651675ff4
+		summarizeBy: none
+		sourceColumn: visit_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_status
+		dataType: string
+		lineageTag: 71b162ff-c4ce-464f-a33f-9e30e0823b02
+		summarizeBy: none
+		sourceColumn: appt_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancel_reason
+		dataType: string
+		lineageTag: 699d6b4a-2ef6-4a99-a4de-c92bbb2ac907
+		summarizeBy: none
+		sourceColumn: cancel_reason
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 64093184-d25e-4991-9c62-81d7e664f4c6
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_class
+		dataType: string
+		lineageTag: b83ce338-22f0-49f3-90c5-a7315c63a3ee
+		summarizeBy: none
+		sourceColumn: payer_class
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_at_visit
+		dataType: string
+		lineageTag: 0310b3b6-d5de-47d1-b93b-002de9fa8757
+		summarizeBy: none
+		sourceColumn: age_band_at_visit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_band
+		dataType: string
+		isHidden
+		lineageTag: 67beaa2b-4d24-43e6-bdc7-b4cde2d0ef1b
+		summarizeBy: none
+		sourceColumn: lead_time_band
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_completed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1ec92a10-d1bf-46b1-8c76-e28b76bef0c1
+		summarizeBy: none
+		sourceColumn: is_completed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_no_show
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 58e3f2f4-7bd3-4af2-97e0-ea8e7002d319
+		summarizeBy: none
+		sourceColumn: is_no_show
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancelled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb93cd9a-2bdc-49ff-a511-8ed50e3ab397
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_cancel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3b690250-cf2d-45d9-8ca3-132cc4f28342
+		summarizeBy: none
+		sourceColumn: is_late_cancel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_future
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8910ecda-2f01-40f3-89cf-f31c61e84cd5
+		summarizeBy: none
+		sourceColumn: is_future
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Band' = MID ( fact_appointment[lead_time_band], 3, 50 )
+		lineageTag: d7b1b100-9b3f-4648-a400-78cf3639ccbe
+		summarizeBy: none
+		sortByColumn: lead_time_band
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_appointment = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "fact_appointment"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

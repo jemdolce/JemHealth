@@ -1,0 +1,64 @@
+relationship 29618c3e-3cfe-a24d-5cc1-ed2b35e5ae16
+	fromColumn: fact_appointment.appt_date_key
+	toColumn: dim_date.date_key
+
+relationship c69d70ea-2fb5-e7ad-d8b3-a73d333eb5f6
+	fromColumn: fact_ed_visit.arrival_date_key
+	toColumn: dim_date.date_key
+
+relationship ca027424-5100-6c7f-ff06-8125a49e6c86
+	fromColumn: fact_inpatient_stay.discharge_date_key
+	toColumn: dim_date.date_key
+
+relationship bf8cfc23-4bd6-7991-bba4-a4923444ee9e
+	fromColumn: fact_appointment.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship 7bab603b-8ca5-61e8-7710-0b470c59eeca
+	fromColumn: fact_ed_visit.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship b898781e-d392-0d82-0c80-67037b42fc49
+	fromColumn: fact_inpatient_stay.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship 63683207-18eb-0539-604e-a4a256d3a94a
+	fromColumn: fact_quality_measure.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship 01be8201-ef30-e713-08b3-5f5c00667f2a
+	fromColumn: fact_appointment.provider_key
+	toColumn: dim_provider.provider_key
+
+relationship 074788c9-9ef2-c74b-a493-0ab386309f7e
+	fromColumn: fact_ed_visit.provider_key
+	toColumn: dim_provider.provider_key
+
+relationship b5eb4897-9841-d3da-f56a-16717fe7c476
+	fromColumn: fact_inpatient_stay.attending_provider_key
+	toColumn: dim_provider.provider_key
+
+relationship 716db21c-92cf-bfed-6cc9-5d31dc951414
+	fromColumn: fact_quality_measure.pcp_provider_key
+	toColumn: dim_provider.provider_key
+
+relationship a39c5919-5e4b-aa31-f97d-1dd9c163ac63
+	fromColumn: fact_appointment.department_key
+	toColumn: dim_department.department_key
+
+relationship 73cbbaa0-007a-7e9a-440f-606c38e87ec2
+	fromColumn: fact_inpatient_stay.department_key
+	toColumn: dim_department.department_key
+
+relationship 14606b9f-b4e0-143d-b109-b5709e271767
+	fromColumn: fact_ed_visit.primary_diagnosis_key
+	toColumn: dim_diagnosis.diagnosis_key
+
+relationship d7f760d2-9a3a-7466-60fb-7d1c242f4346
+	fromColumn: fact_inpatient_stay.primary_diagnosis_key
+	toColumn: dim_diagnosis.diagnosis_key
+
+relationship d5b8d06a-1fde-0dcc-bd44-f152eabbce64
+	fromColumn: fact_quality_measure.measure_code
+	toColumn: dim_measure.measure_code
+

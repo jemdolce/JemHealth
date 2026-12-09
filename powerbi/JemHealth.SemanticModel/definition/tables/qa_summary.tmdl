@@ -1,0 +1,59 @@
+table qa_summary
+	lineageTag: 2abe714d-525c-417a-b324-5f9ef61e11d0
+
+	column tests_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 83f4f6f9-d435-4d50-858e-6d5f28768ec3
+		summarizeBy: sum
+		sourceColumn: tests_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column tests_passed
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b043adf-e577-4b3b-982a-b0bdcffaaae8
+		summarizeBy: sum
+		sourceColumn: tests_passed
+
+		annotation SummarizationSetBy = Automatic
+
+	column tests_run_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 621db9de-b85f-40ee-bcdb-867987035532
+		summarizeBy: none
+		sourceColumn: tests_run_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column defects_planted
+		dataType: int64
+		formatString: 0
+		lineageTag: d9c3124d-1c71-46f8-b43a-b3a952bf0e7e
+		summarizeBy: sum
+		sourceColumn: defects_planted
+
+		annotation SummarizationSetBy = Automatic
+
+	column defects_detected
+		dataType: int64
+		formatString: 0
+		lineageTag: 58c8bf4b-dd09-4464-9341-ad8125e3a093
+		summarizeBy: sum
+		sourceColumn: defects_detected
+
+		annotation SummarizationSetBy = Automatic
+
+	partition qa_summary = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "qa_summary"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 535" width="1600" height="535" font-family="Segoe UI, Arial, sans-serif">
+  <title>JemHealth architecture</title>
+  <desc>Synthetic extract flows through staging, clarity, caboodle and reporting views into Power BI.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E5E96"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A8178"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="535" fill="#F6E8EB"/>
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#2B3A55">JemHealth: how the data moves</text>
+  <text x="40" y="80" font-size="16" fill="#5B6578">Fictional Jem Valley Health · synthetic data · SQL Server and Power BI · data only moves left to right</text>
+
+  <!-- MAIN PIPELINE -->
+  <g font-size="15">
+    <rect x="40" y="160" width="190" height="130" rx="14" fill="#FFFFFF" stroke="#2E5E96" stroke-width="2"/>
+    <text x="135" y="192" text-anchor="middle" font-weight="700" fill="#2B3A55">Generator</text>
+    <text x="135" y="216" text-anchor="middle" fill="#5B6578">Python, seeded</text>
+    <text x="135" y="236" text-anchor="middle" fill="#5B6578">~30,000 patients</text>
+    <text x="135" y="256" text-anchor="middle" fill="#5B6578">13 CSV files + manifest</text>
+    <text x="135" y="276" text-anchor="middle" fill="#5B6578">56 planted defects</text>
+
+    <rect x="290" y="160" width="190" height="130" rx="14" fill="#FFFFFF" stroke="#2E5E96" stroke-width="2"/>
+    <text x="385" y="192" text-anchor="middle" font-weight="700" fill="#2B3A55">stg</text>
+    <text x="385" y="216" text-anchor="middle" fill="#5B6578">Landing: raw text</text>
+    <text x="385" y="236" text-anchor="middle" fill="#5B6578">14 tables</text>
+    <text x="385" y="256" text-anchor="middle" fill="#5B6578">bad values land safely</text>
+
+    <rect x="540" y="160" width="200" height="130" rx="14" fill="#FFFFFF" stroke="#2E5E96" stroke-width="2"/>
+    <text x="640" y="192" text-anchor="middle" font-weight="700" fill="#2B3A55">clarity</text>
+    <text x="640" y="216" text-anchor="middle" fill="#5B6578">Typed, cleaned</text>
+    <text x="640" y="236" text-anchor="middle" fill="#5B6578">12 tables, keys + CHECKs</text>
+    <text x="640" y="256" text-anchor="middle" fill="#5B6578">28 quality rules applied</text>
+
+    <rect x="800" y="160" width="200" height="130" rx="14" fill="#FFFFFF" stroke="#2E5E96" stroke-width="2"/>
+    <text x="900" y="192" text-anchor="middle" font-weight="700" fill="#2B3A55">caboodle</text>
+    <text x="900" y="216" text-anchor="middle" fill="#5B6578">Star schema</text>
+    <text x="900" y="236" text-anchor="middle" fill="#5B6578">6 dimensions, 4 facts</text>
+    <text x="900" y="256" text-anchor="middle" fill="#5B6578">metric rules live here</text>
+
+    <rect x="1060" y="160" width="190" height="130" rx="14" fill="#FFFFFF" stroke="#2E5E96" stroke-width="2"/>
+    <text x="1155" y="192" text-anchor="middle" font-weight="700" fill="#2B3A55">rpt</text>
+    <text x="1155" y="216" text-anchor="middle" fill="#5B6578">16 views</text>
+    <text x="1155" y="236" text-anchor="middle" fill="#5B6578">no names, MRNs or</text>
+    <text x="1155" y="256" text-anchor="middle" fill="#5B6578">birth dates</text>
+
+    <rect x="1310" y="160" width="250" height="130" rx="14" fill="#2E5E96"/>
+    <text x="1435" y="192" text-anchor="middle" font-weight="700" fill="#FFFFFF">Power BI</text>
+    <text x="1435" y="216" text-anchor="middle" fill="#FFFFFF">Semantic model: 16 relationships,</text>
+    <text x="1435" y="236" text-anchor="middle" fill="#FFFFFF">DAX measures</text>
+    <text x="1435" y="256" text-anchor="middle" fill="#FFFFFF">5 report pages + Checks page</text>
+  </g>
+
+  <!-- arrows main -->
+  <g stroke="#2E5E96" stroke-width="3" fill="none" marker-end="url(#arr)">
+    <path d="M230,225 L286,225"/>
+    <path d="M480,225 L536,225"/>
+    <path d="M740,225 L796,225"/>
+    <path d="M1000,225 L1056,225"/>
+    <path d="M1250,225 L1306,225"/>
+  </g>
+  <text x="258" y="214" text-anchor="middle" font-size="12" fill="#5B6578">BULK</text>
+  <text x="508" y="214" text-anchor="middle" font-size="12" fill="#5B6578">validate</text>
+  <text x="768" y="214" text-anchor="middle" font-size="12" fill="#5B6578">build</text>
+  <text x="1028" y="214" text-anchor="middle" font-size="12" fill="#5B6578">expose</text>
+  <text x="1278" y="214" text-anchor="middle" font-size="12" fill="#5B6578">Import</text>
+
+  <!-- LOGBOOK -->
+  <rect x="290" y="350" width="960" height="130" rx="14" fill="#FBF1F4" stroke="#CE8299" stroke-width="2"/>
+  <text x="310" y="380" font-size="17" font-weight="700" fill="#2B3A55">Logbook schemas: every row and every run is accounted for</text>
+  <g font-size="14" fill="#5B6578">
+    <text x="310" y="410"><tspan font-weight="700" fill="#2B3A55">dq</tspan>  28-rule catalogue, issue log (258 issues, 19 rules fired)</text>
+    <text x="310" y="434"><tspan font-weight="700" fill="#2B3A55">etl</tspan>  run log and step log (rows in, loaded, refused)</text>
+    <text x="310" y="458"><tspan font-weight="700" fill="#2B3A55">qa</tspan>  22 acceptance tests, kept per run</text>
+    <text x="780" y="410"><tspan font-weight="700" fill="#2B3A55">ops</tspan>  verified backups, restore drill</text>
+    <text x="780" y="434"><tspan font-weight="700" fill="#2B3A55">sec</tspan>  clinic mapping for row-level security</text>
+    <text x="780" y="458">4 roles · data masking · deny by default</text>
+  </g>
+  <g stroke="#8A8178" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#arrg)">
+    <path d="M640,294 L640,346"/>
+    <path d="M900,294 L900,346"/>
+  </g>
+  <text x="652" y="325" font-size="12" fill="#5B6578">refused / fixed rows logged</text>
+  <path d="M1155,294 L1155,330 L1100,330 L1100,346" stroke="#8A8178" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#arrg)"/>
+
+  <!-- DQ page note -->
+  <path d="M1250,415 L1435,415 L1435,294" stroke="#8A8178" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#arrg)"/>
+  <text x="1262" y="406" font-size="12" fill="#5B6578">read by the Data quality page</text>
+</svg>

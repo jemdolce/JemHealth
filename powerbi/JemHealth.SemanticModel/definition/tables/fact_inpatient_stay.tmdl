@@ -1,0 +1,262 @@
+table fact_inpatient_stay
+	lineageTag: 48fe4525-a739-4810-8b87-a9cb43037bcb
+
+	column encounter_id
+		dataType: string
+		lineageTag: 74999359-d4c9-4344-bc38-80fd2b485735
+		summarizeBy: none
+		sourceColumn: encounter_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column patient_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 139f1988-a5a1-4ceb-b967-6254982c046f
+		summarizeBy: none
+		sourceColumn: patient_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column attending_provider_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e38595f2-8045-4737-a05b-64f5e936cd46
+		summarizeBy: none
+		sourceColumn: attending_provider_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff0e01d0-b1b4-4fae-939a-be00d1e29902
+		summarizeBy: none
+		sourceColumn: department_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc1ec748-93c7-4f9f-ba71-5e7120341d05
+		summarizeBy: none
+		sourceColumn: admit_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df58baca-add6-469b-a079-2fe34731469b
+		summarizeBy: none
+		sourceColumn: discharge_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_dttm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b4589a21-ac1a-4b5f-b4ca-34acf68b4a96
+		summarizeBy: none
+		sourceColumn: admit_dttm
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_dttm
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 378e983f-eef7-45dc-838f-87e20bd5c221
+		summarizeBy: none
+		sourceColumn: discharge_dttm
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_source
+		dataType: string
+		lineageTag: 40af7caf-f407-4591-9c35-9abfbc71e00c
+		summarizeBy: none
+		sourceColumn: admit_source
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharge_disposition
+		dataType: string
+		lineageTag: 87ac78b2-7973-4288-a2d0-26c64f912b75
+		summarizeBy: none
+		sourceColumn: discharge_disposition
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_diagnosis_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8dc0698f-979a-4a98-8464-a4af54672333
+		summarizeBy: none
+		sourceColumn: primary_diagnosis_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_class
+		dataType: string
+		lineageTag: b7d06d13-0494-41e4-9b10-b72f665b2930
+		summarizeBy: none
+		sourceColumn: payer_class
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column los_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 66e7814a-bfd7-43bd-8e30-71309e018064
+		summarizeBy: sum
+		sourceColumn: los_days
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column los_hours
+		dataType: double
+		lineageTag: dc8d2935-7550-49d5-8033-cc2e08edce31
+		summarizeBy: sum
+		sourceColumn: los_hours
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_planned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b2a1258f-c289-4d58-99b1-d2392ff37dad
+		summarizeBy: none
+		sourceColumn: is_planned
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_expired
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2f388ce3-8a4f-436f-85d9-530dec2f7ff0
+		summarizeBy: none
+		sourceColumn: is_expired
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column discharged_before_noon
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 78be742a-0f4f-46ff-b0de-074c673cdaf0
+		summarizeBy: none
+		sourceColumn: discharged_before_noon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_index_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6fecd914-3ef6-4cd9-a856-7d34284e4eac
+		summarizeBy: none
+		sourceColumn: is_index_eligible
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_readmit_30d
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 165bee0d-4f14-493d-ae44-25d4bf79c1ec
+		summarizeBy: none
+		sourceColumn: is_readmit_30d
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_readmit
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d61033-cc0a-4348-872d-2f80c4d20b91
+		summarizeBy: sum
+		sourceColumn: days_to_readmit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_readmission
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ea02b1bb-4561-437b-addf-3b834d73f0e2
+		summarizeBy: none
+		sourceColumn: is_readmission
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band_at_admit
+		dataType: string
+		lineageTag: 5e95fb7d-73d8-4699-99d2-2a3cb4297c0c
+		summarizeBy: none
+		sourceColumn: age_band_at_admit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inpatient_stay = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "fact_inpatient_stay"]}[Data]
+				in
+				  #"Navigation 1"
+
+	changedProperty = Name
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

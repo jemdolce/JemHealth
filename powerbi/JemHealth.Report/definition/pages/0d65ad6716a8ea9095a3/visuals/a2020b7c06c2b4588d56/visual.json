@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a2020b7c06c2b4588d56",
+  "position": {
+    "x": 24,
+    "y": 202,
+    "z": 6000,
+    "height": 90,
+    "width": 1872,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discharges (display)"
+                }
+              },
+              "queryRef": "_Measures.Discharges (display)",
+              "nativeQueryRef": "Discharges",
+              "displayName": "Discharges"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Length of Stay (days)"
+                }
+              },
+              "queryRef": "_Measures.Avg Length of Stay (days)",
+              "nativeQueryRef": "Average stay (days)",
+              "displayName": "Average stay (days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "30-Day Readmission Rate"
+                }
+              },
+              "queryRef": "_Measures.30-Day Readmission Rate",
+              "nativeQueryRef": "30-day readmission rate",
+              "displayName": "30-day readmission rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "30-Day Readmissions"
+                }
+              },
+              "queryRef": "_Measures.30-Day Readmissions",
+              "nativeQueryRef": "Readmissions (30-day)",
+              "displayName": "Readmissions (30-day)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Inpatient Mortality Rate"
+                }
+              },
+              "queryRef": "_Measures.Inpatient Mortality Rate",
+              "nativeQueryRef": "Died in hospital",
+              "displayName": "Died in hospital"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discharge Before Noon %"
+                }
+              },
+              "queryRef": "_Measures.Discharge Before Noon %",
+              "nativeQueryRef": "Discharged before noon",
+              "displayName": "Discharged before noon"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

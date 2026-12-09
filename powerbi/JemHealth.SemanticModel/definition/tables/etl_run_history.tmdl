@@ -1,0 +1,66 @@
+table etl_run_history
+	lineageTag: f70326e2-e657-4346-9cc7-fb13def09a27
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: eac43858-9823-43fe-adf2-1977bed2d820
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e4d255e1-d5c9-4450-808e-aaab5b0f23c8
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f4a211b9-8c4d-4190-a566-1f2dbf3cf0a7
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: cb2302b9-683a-4cb4-aa2e-50dace5857f9
+		summarizeBy: sum
+		sourceColumn: duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_status
+		dataType: string
+		lineageTag: db12d645-2ea9-4c07-a4b4-da00b033efc3
+		summarizeBy: none
+		sourceColumn: run_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_by
+		dataType: string
+		lineageTag: 0bf1bb32-35e3-4489-8fff-6ff7fc6542cc
+		summarizeBy: none
+		sourceColumn: started_by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition etl_run_history = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "etl_run_history"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

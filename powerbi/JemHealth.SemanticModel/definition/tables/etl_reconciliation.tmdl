@@ -1,0 +1,49 @@
+table etl_reconciliation
+	lineageTag: 6cf0099f-da23-49f0-8058-705a1e2ca127
+
+	column table_name
+		dataType: string
+		lineageTag: 6216acff-7f0a-4d20-93d6-56b207ff4859
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_received
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c0b9e44-63e6-4ef5-8419-f9526e3fa7f3
+		summarizeBy: sum
+		sourceColumn: rows_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_kept
+		dataType: int64
+		formatString: 0
+		lineageTag: 1814f5a9-14aa-47b9-b7b7-0d3c903c64c1
+		summarizeBy: sum
+		sourceColumn: rows_kept
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_refused
+		dataType: int64
+		formatString: 0
+		lineageTag: be43eacb-7b4e-4b67-af6b-a4e5687ccd25
+		summarizeBy: sum
+		sourceColumn: rows_refused
+
+		annotation SummarizationSetBy = Automatic
+
+	partition etl_reconciliation = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("localhost", "JemHealth"),
+				  #"Navigation 1" = Source{[Schema = "rpt", Item = "etl_reconciliation"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

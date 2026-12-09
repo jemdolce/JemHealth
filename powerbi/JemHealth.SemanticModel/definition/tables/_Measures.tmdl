@@ -1,0 +1,231 @@
+table _Measures
+	lineageTag: d5d8c8b0-cf18-46c2-9521-f312be5582e1
+
+	measure Appointments = COUNTROWS ( fact_appointment )
+		formatString: #,0
+		lineageTag: 26d83f7e-ac9e-425d-9747-db67e883d405
+
+	measure 'Completed Visits' = CALCULATE ( [Appointments], fact_appointment[is_completed] = TRUE () )
+		formatString: #,0
+		lineageTag: cc05a703-d8c0-456a-baea-ad3312a81c21
+
+	measure No-Shows = CALCULATE ( [Appointments], fact_appointment[is_no_show] = TRUE () )
+		formatString: #,0
+		lineageTag: 5b275dea-8f2a-4f9c-b794-21b0dd1847b2
+
+	measure 'No-Show Rate' = DIVIDE ( [No-Shows], [No-Shows] + [Completed Visits] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 01b2ed73-d06a-481d-acaa-3c83f8dc54ea
+
+	measure 'Cancellation Rate' = DIVIDE ( CALCULATE ( [Appointments], fact_appointment[is_cancelled] = TRUE () ), CALCULATE ( [Appointments], fact_appointment[is_future] = FALSE () ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6347c836-37aa-4f12-9c6b-6d50ffe1a4f6
+
+	measure 'Late Cancellation Rate' = DIVIDE ( CALCULATE ( [Appointments], fact_appointment[is_late_cancel] = TRUE () ), CALCULATE ( [Appointments], fact_appointment[is_future] = FALSE () ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3ebfe83a-1220-4640-a6cb-693430e75851
+
+	measure 'Avg New-Patient Lead Time (days)' = CALCULATE ( AVERAGE ( fact_appointment[lead_time_days] ), fact_appointment[is_completed] = TRUE (), fact_appointment[visit_type] = "NEW" )
+		formatString: 0.0
+		lineageTag: d9226a02-db9e-4ee4-893b-94fce34c09a2
+
+	measure 'Same-Day Access %' = DIVIDE ( CALCULATE ( [Completed Visits], fact_appointment[lead_time_days] = 0 ), [Completed Visits] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2d1676dc-a2c2-42a6-a338-bb32b8f1fcf8
+
+	measure 'ED Visits' = COUNTROWS ( fact_ed_visit )
+		formatString: #,0
+		lineageTag: 871f3b1b-c4b8-4e78-829c-14a7848b5027
+
+	measure 'Median Door-to-Provider (min)' = CALCULATE ( MEDIAN ( fact_ed_visit[door_to_provider_min] ), fact_ed_visit[is_lwbs] = FALSE () )
+		formatString: 0
+		lineageTag: e8fd55cc-1942-4cf4-8c0a-2ac699ef0b76
+
+	measure 'Median ED LOS Discharged (min)' = CALCULATE ( MEDIAN ( fact_ed_visit[ed_los_min] ), fact_ed_visit[disposition] = "DISCHARGED" )
+		formatString: 0
+		lineageTag: dba2b635-ba13-487b-93bf-77a173110592
+
+	measure 'Median ED LOS Admitted (min)' = CALCULATE ( MEDIAN ( fact_ed_visit[ed_los_min] ), fact_ed_visit[is_admitted] = TRUE () )
+		formatString: 0
+		lineageTag: 63ef00e3-ff45-4cd7-8af0-e3fc4be95fd1
+
+	measure 'LWBS Rate' = DIVIDE ( CALCULATE ( [ED Visits], fact_ed_visit[is_lwbs] = TRUE () ), [ED Visits] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 98203862-cdfb-4371-ba3e-d3cff590fa70
+
+	measure 'ED Admission Rate' = DIVIDE ( CALCULATE ( [ED Visits], fact_ed_visit[is_admitted] = TRUE () ), [ED Visits] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ad4c6de2-0681-424f-9257-1708538d32cb
+
+	measure '72h Return Rate' = DIVIDE ( CALCULATE ( [ED Visits], fact_ed_visit[is_return_72h] = TRUE () ), CALCULATE ( [ED Visits], fact_ed_visit[disposition] = "DISCHARGED" ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d2131eac-1ef3-49b5-9cba-a448155200cd
+
+	measure Discharges = COUNTROWS ( fact_inpatient_stay )
+		formatString: #,0
+		lineageTag: 1fe65bc1-b419-42e7-a0f1-33b9d63e1e93
+
+	measure 'Avg Length of Stay (days)' = AVERAGE ( fact_inpatient_stay[los_days] )
+		formatString: 0.00
+		lineageTag: 693550e9-c27a-4343-b95c-e1887aff92ba
+
+	measure 'Index Stays' = CALCULATE ( [Discharges], fact_inpatient_stay[is_index_eligible] = TRUE () )
+		formatString: #,0
+		lineageTag: d8263b32-30a1-4998-aafa-d034551e61d2
+
+	measure '30-Day Readmissions' = CALCULATE ( [Discharges], fact_inpatient_stay[is_readmit_30d] = TRUE () )
+		formatString: #,0
+		lineageTag: e0325963-3ac0-4d02-ab51-5b6bc529f04d
+
+	measure 'Inpatient Mortality Rate' = DIVIDE ( CALCULATE ( [Discharges], fact_inpatient_stay[is_expired] = TRUE () ), [Discharges] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 51826dcb-7541-49ef-9e9e-5d13549646e8
+
+	measure 'Discharge Before Noon %' = DIVIDE ( CALCULATE ( [Discharges], fact_inpatient_stay[discharged_before_noon] = TRUE () ), CALCULATE ( [Discharges], fact_inpatient_stay[is_expired] = FALSE () ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6f37c477-02c6-400e-b96a-26d89fb75a51
+
+	measure 'Measure Denominator' = COUNTROWS ( fact_quality_measure )
+		formatString: #,0
+		lineageTag: 31313b29-4233-460b-a3de-6edb04e33ea6
+
+	measure 'Measure Numerator' = CALCULATE ( [Measure Denominator], fact_quality_measure[in_numerator] = TRUE () )
+		formatString: #,0
+		lineageTag: 563cf2b7-72aa-4fa7-a259-7dc6ec006a83
+
+	measure 'Measure Rate' = DIVIDE ( [Measure Numerator], [Measure Denominator] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c42abda7-7fd7-4ca6-897b-3a4fd2ec0cd3
+
+	measure 'Data As Of' = MAX ( data_freshness[extract_dttm] )
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 355ae1c5-d1b3-4691-8fa7-d19a8d2cfd32
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'DQ Issues' = SUM ( dq_issue_summary[issue_count] )
+		formatString: #,0
+		lineageTag: 64620e28-c5e8-4e91-b1dd-19a945937bd2
+
+	measure '30-Day Readmission Rate' = DIVIDE ( [30-Day Readmissions], [Index Stays] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dcebaf06-e37f-4231-b570-2a20bbba80d1
+
+	measure 'Visits Counted' = [No-Shows] + [Completed Visits]
+		formatString: #,0
+		lineageTag: 2370b600-4f9a-4d54-bcc8-ba08cc2afc8e
+
+	measure 'No-Show Rate PY' = VAR y = SELECTEDVALUE ( dim_date[calendar_year] ) RETURN CALCULATE ( [No-Show Rate], REMOVEFILTERS ( dim_date ), dim_date[calendar_year] = y - 1 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5c313c29-cb65-4a4f-9099-11761b05b897
+
+	measure 'Lead Time PY' = VAR y = SELECTEDVALUE ( dim_date[calendar_year] ) RETURN CALCULATE ( [Avg New-Patient Lead Time (days)], REMOVEFILTERS ( dim_date ), dim_date[calendar_year] = y - 1 )
+		formatString: 0.0
+		lineageTag: 3f7e6e8f-1348-44e1-bc3e-ce458acc610f
+
+	measure 'Lead Time vs PY (days)' = [Avg New-Patient Lead Time (days)] - [Lead Time PY]
+		formatString: +0.0" days";-0.0" days";0.0" days"
+		lineageTag: 83e55179-c5c5-4948-a1f6-73565dae84ad
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'No-Show vs PY (pts)' = ( [No-Show Rate] - [No-Show Rate PY] ) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		lineageTag: ae977fcd-06d8-4005-9c82-fbf402025766
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Door-to-Provider PY' = VAR y = SELECTEDVALUE ( dim_date[calendar_year] ) RETURN CALCULATE ( [Median Door-to-Provider (min)], REMOVEFILTERS ( dim_date ), dim_date[calendar_year] = y - 1 )
+		formatString: 0
+		lineageTag: e9f40037-86ef-4d2a-a2ab-501a2f43c255
+
+	measure 'Door-to-Provider vs PY (min)' = [Median Door-to-Provider (min)] - [Door-to-Provider PY]
+		formatString: +0" min";-0" min";0" min"
+		lineageTag: 60ead370-a221-4c71-8d1b-cd71604fbdb1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'LWBS Rate PY' = VAR y = SELECTEDVALUE ( dim_date[calendar_year] ) RETURN CALCULATE ( [LWBS Rate], REMOVEFILTERS ( dim_date ), dim_date[calendar_year] = y - 1 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 25083391-6097-44f1-88cf-b495229ddc7a
+
+	measure 'LWBS vs PY (pts)' = ( [LWBS Rate] - [LWBS Rate PY] ) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		lineageTag: 89585d71-94f7-4733-9f64-86b2ca93c798
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Appointments (display)' = FORMAT ( [Appointments], "#,0" )
+		lineageTag: 0fa5f0f9-c906-431e-872c-927188865a82
+
+	measure 'Completed Visits (display)' = FORMAT ( [Completed Visits], "#,0" )
+		lineageTag: 7fc83782-6e2e-4b50-b477-160ddb13437b
+
+	measure 'ED Visits (display)' = FORMAT ( [ED Visits], "#,0" )
+		lineageTag: 0886d628-0c41-49ca-8eba-bae51418b01d
+
+	measure 'Discharges (display)' = FORMAT ( [Discharges], "#,0" )
+		lineageTag: 5d1c2f0a-7e43-4b6e-9a31-2f8b6c4d9e17
+
+	measure 'Measure Target' = AVERAGE ( dim_measure[target_rate] )
+		formatString: 0%;-0%;0%
+		lineageTag: 76cfcbfa-5a85-4740-afc5-79fe2089f9b0
+
+	measure 'Rules Fired' = COUNTROWS ( dq_issue_summary )
+		formatString: #,0
+		lineageTag: 3b7e9a52-1c64-4d08-8f2a-6e5d4c1b9a70
+
+	measure 'Rule Issues' = SUM ( dq_rule_status[issue_count] )
+		formatString: #,0
+		lineageTag: 48906428-9fdc-4af3-959a-dcd0d1afaa58
+
+	measure 'Rules In Catalogue' = COUNTROWS ( dq_rule_status )
+		formatString: #,0
+		lineageTag: 0a17a484-9f08-4bae-9c6f-27293aad6414
+
+	measure 'Rules Fired (display)' = FORMAT ( [Rules Fired], "0" ) & " of " & FORMAT ( [Rules In Catalogue], "0" )
+		lineageTag: d3c27e4c-0e32-4e0b-bfeb-92f1a8ecdc35
+
+	measure 'Tests Passing (display)' = FORMAT ( SUM ( qa_summary[tests_passed] ), "0" ) & " of " & FORMAT ( SUM ( qa_summary[tests_total] ), "0" )
+		lineageTag: 0478f3d0-944d-4785-8b05-2db75db3cc90
+
+	measure 'Planted Defects Found (display)' = FORMAT ( SUM ( qa_summary[defects_detected] ), "0" ) & " of " & FORMAT ( SUM ( qa_summary[defects_planted] ), "0" )
+		lineageTag: 84a955fb-57a8-4ff3-9770-0deccd561dc0
+
+	measure 'Rows Received' = SUM ( etl_reconciliation[rows_received] )
+		formatString: #,0
+		lineageTag: f9b4fc24-3e2c-4db8-bf69-06c7b504d72f
+
+	measure 'Rows Kept' = SUM ( etl_reconciliation[rows_kept] )
+		formatString: #,0
+		lineageTag: 0d1c5093-9f41-4113-87b7-f97e806c5d72
+
+	measure 'Rows Refused or Merged' = SUM ( etl_reconciliation[rows_refused] )
+		formatString: #,0
+		lineageTag: 3e3d99b2-98d7-47e4-bdd6-98054a222e6e
+
+	measure 'Run Seconds' = SUM ( etl_run_history[duration_seconds] )
+		formatString: #,0
+		lineageTag: f174fe66-a977-4e52-aa9c-19098bd11fff
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 0ab1e080-e49b-41d9-963d-ae008d56257d
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

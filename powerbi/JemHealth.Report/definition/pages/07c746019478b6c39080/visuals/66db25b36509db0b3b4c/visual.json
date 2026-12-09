@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "66db25b36509db0b3b4c",
+  "position": {
+    "x": 22.610837438423644,
+    "y": 202.16748768472905,
+    "z": 6000,
+    "height": 90,
+    "width": 1872,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ED Visits (display)"
+                }
+              },
+              "queryRef": "_Measures.ED Visits (display)",
+              "nativeQueryRef": "ED visits",
+              "displayName": "ED visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Door-to-Provider (min)"
+                }
+              },
+              "queryRef": "_Measures.Median Door-to-Provider (min)",
+              "nativeQueryRef": "Median wait (min)",
+              "displayName": "Median wait (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Door-to-Provider vs PY (min)"
+                }
+              },
+              "queryRef": "_Measures.Door-to-Provider vs PY (min)",
+              "nativeQueryRef": "Wait vs last year",
+              "displayName": "Wait vs last year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "LWBS Rate"
+                }
+              },
+              "queryRef": "_Measures.LWBS Rate",
+              "nativeQueryRef": "Left without being seen",
+              "displayName": "Left without being seen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "LWBS vs PY (pts)"
+                }
+              },
+              "queryRef": "_Measures.LWBS vs PY (pts)",
+              "nativeQueryRef": "Left unseen vs last year",
+              "displayName": "Left unseen vs last year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median ED LOS Discharged (min)"
+                }
+              },
+              "queryRef": "_Measures.Median ED LOS Discharged (min)",
+              "nativeQueryRef": "Stay, discharged (min)",
+              "displayName": "Stay, discharged (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median ED LOS Admitted (min)"
+                }
+              },
+              "queryRef": "_Measures.Median ED LOS Admitted (min)",
+              "nativeQueryRef": "Stay, admitted (min)",
+              "displayName": "Stay, admitted (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ED Admission Rate"
+                }
+              },
+              "queryRef": "_Measures.ED Admission Rate",
+              "nativeQueryRef": "Admission rate",
+              "displayName": "Admission rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
