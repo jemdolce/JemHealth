@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-label="JemHealth: a synthetic healthcare analytics system">
+  <rect width="880" height="230" rx="8" fill="#f9e7ee"/>
+  <polyline points="258,72 298,72 310,56 326,100 344,34 360,72 388,72" fill="none" stroke="#b35a7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="520" y="87" font-size="44" font-weight="700" fill="#7a3350">JemHealth</text>
+    <text x="440" y="140" font-size="21" font-weight="600" fill="#7a3350">A Synthetic Healthcare Analytics System</text>
+    <text x="440" y="170" font-size="17" fill="#8f4a67">From synthetic patient records to meaningful, trustworthy insights.</text>
+    <text x="440" y="206" font-size="14" fill="#8f4a67">Python  ·  SQL Server  ·  Power BI  ·  PowerShell</text>
+  </g>
+</svg>
